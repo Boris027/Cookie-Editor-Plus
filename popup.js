@@ -1,90 +1,105 @@
+hydrateIcons();
 
-//esta atento a cuando se le de click al boton de eliminar las cookies
-document.getElementById('clear').addEventListener('click',async function(){
+const clearBtn = document.getElementById('clear');
+const switchBtn = document.getElementById('switchbutton');
+let tab = null;
 
-    let tab=await getCurrentTab()
+// Sets the advanced switch as soon as the extension opens
+switchBtn.checked = isAdvancedMode();
 
-    let cookies=await getcookies(tab.url)
-    console.log(cookies)
-    
-    //elimina las cookies
-    cookies.map(c=>{
+switchBtn.addEventListener('change', () => {
+    localStorage.setItem('ButtonvalueAdvanced', String(switchBtn.checked));
+});
 
-        chrome.cookies.remove({url:tab.url, name:c.name}, function (details) {
-            console.log(details)
-        });
-    
-    })
+document.addEventListener('DOMContentLoaded', async () => {
+    tab = await getCurrentTab();
+    renderSite();
+});
 
-    
-})
+async function renderSite() {
+    const host = document.getElementById('site-host');
+    const count = document.getElementById('site-count');
 
-//pone el clic activado o desactivado nada mas abrir la extension
-addEventListener('DOMContentLoaded',async function(){
-    //localStorage.setItem('ButtonvalueAdvanced','true')
-    let item=localStorage.getItem('ButtonvalueAdvanced')
-    
-    if(item===null){
-        //button.checked=true;
-        this.localStorage.setItem('ButtonvalueAdvanced',false)
+    if (!tab || !isWebUrl(tab.url)) {
+        host.textContent = t('unsupportedPage');
+        count.textContent = t('unavailableHere');
+        clearBtn.disabled = true;
+        return;
     }
 
-    item=localStorage.getItem('ButtonvalueAdvanced')
-    
-    if(item==='true'){
-        let button=this.document.getElementById('switchbutton')
-        button.checked=true;
+    host.textContent = new URL(tab.url).hostname;
+    host.title = tab.url;
+
+    if (tab.favIconUrl && /^https?:/.test(tab.favIconUrl)) {
+        const img = document.getElementById('site-icon');
+        img.src = tab.favIconUrl;
+        img.onload = () => {
+            img.hidden = false;
+            document.getElementById('site-icon-fallback').hidden = true;
+        };
     }
 
-    
-})
-
-//controla el estado del localstorage respecto a si esta activado o no las funciones avanzadas
-document.getElementById('switchbutton').addEventListener('click',function(){
-    let item=localStorage.getItem('ButtonvalueAdvanced')
-    let value=''
-    console.log(item)
-
-      if(item==='false'){
-          value='true';
-      }else{
-          value='false';
-      }
-
-
-      localStorage.setItem('ButtonvalueAdvanced',value)
-  })
-
-
-
-//consigue la tab en la que te encuentras actualmente
-async function getCurrentTab() {
-    let queryOptions = { active: true, currentWindow: true };
-    let [tab] = await chrome.tabs.query(queryOptions);
-    return tab;
+    const cookies = await getCookies(tab.url);
+    count.textContent = cookieCount(cookies.length);
+    clearBtn.disabled = cookies.length === 0;
 }
 
-//consigue las cookie si le pasas una url
-async function getcookies(taburl) {
-    let array = [];
+// ---------- Clear cookies ----------
 
-    // Envuelve la llamada a chrome.cookies.getAll en una Promesa
-    await new Promise((resolve, reject) => {
-        chrome.cookies.getAll({ url: taburl }, function (cookies) {
-            for (let cookie of cookies) {
-                array.push(cookie);
-            }
-            resolve();
-        });
-    });
+const modal = document.getElementById('confirm-modal');
+const confirmOk = document.getElementById('confirm-ok');
+const confirmCancel = document.getElementById('confirm-cancel');
 
-    return array;
+// Asks for confirmation before deleting every cookie of the page
+clearBtn.addEventListener('click', async () => {
+    const cookies = await getCookies(tab.url);
+    if (cookies.length === 0) {
+        toast(t('noCookiesToDelete'));
+        return renderSite();
+    }
+
+    // The site name goes in bold, so the sentence is split where it appears
+    const MARK = '\u0001';
+    const sentence = cookies.length === 1 ? t('confirmTextOne', MARK) : t('confirmTextMany', MARK, cookies.length);
+    const [before, after = ''] = sentence.split(MARK);
+    const host = document.createElement('strong');
+    host.textContent = new URL(tab.url).hostname;
+    document.getElementById('confirm-text').replaceChildren(before, host, after);
+
+    modal.hidden = false;
+    confirmCancel.focus(); // the safe option is the default
+});
+
+function closeModal() {
+    modal.hidden = true;
+    clearBtn.focus();
 }
 
-//convierte a json
-function tojson(object){
+confirmCancel.addEventListener('click', closeModal);
 
-    return (JSON.stringify(object))
-}
+// Clicking outside the dialog or pressing Escape cancels
+modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+document.addEventListener('keydown', e => {
+    if (modal.hidden) return;
+    if (e.key === 'Escape') {
+        e.preventDefault();
+        closeModal();
+    } else if (e.key === 'Tab') {
+        // keep the focus inside the dialog
+        e.preventDefault();
+        (document.activeElement === confirmCancel ? confirmOk : confirmCancel).focus();
+    }
+});
 
+confirmOk.addEventListener('click', async () => {
+    modal.hidden = true;
+    clearBtn.disabled = true;
 
+    // Read again: cookies may have changed while the dialog was open
+    const cookies = await getCookies(tab.url);
+    const results = await Promise.allSettled(cookies.map(c => removeCookie(c, tab.url)));
+    const removed = results.filter(r => r.status === 'fulfilled').length;
+
+    toast(t('removedOf', removed, cookies.length), removed === cookies.length ? 'success' : 'error');
+    renderSite();
+});

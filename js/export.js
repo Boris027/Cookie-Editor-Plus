@@ -1,53 +1,43 @@
-//copia el contenido de las cookies que hay en la pagina web al clipboard
-document.getElementById('export').addEventListener('click',async function(){
-    
-    let content=document.getElementById('text10').value;
-    
-    navigator.clipboard.writeText(content)
+hydrateIcons();
 
-})
+const textarea = document.getElementById('text10');
+const copyBtn = document.getElementById('export');
+const downloadBtn = document.getElementById('download');
+let host = 'cookies';
 
-//pone en el textcontainer la cookie en formato JSON
-addEventListener('DOMContentLoaded', async function(){
-    let tab=await getCurrentTab()
-    let cookies=await getcookies(tab.url)
-    let finalcontent=tojson(cookies)
-    if(finalcontent==='[]'){
+// Fills the textarea with the cookies of the page in JSON format
+document.addEventListener('DOMContentLoaded', async () => {
+    const tab = await getCurrentTab();
+    const summary = document.getElementById('summary');
 
-    
-        finalcontent='There are no cookies here'
+    if (!tab || !isWebUrl(tab.url)) {
+        textarea.placeholder = t('exportCantRead');
+        summary.textContent = t('unsupportedPage');
+        copyBtn.disabled = downloadBtn.disabled = true;
+        return;
     }
-    document.getElementById('text10').value=finalcontent;
-})
 
+    host = new URL(tab.url).hostname;
+    const cookies = sortByName(await getCookies(tab.url));
+    summary.textContent = `${cookieCount(cookies.length)} · ${host}`;
+    summary.title = host;
 
-//consigue la tab en la que te encuentras actualmente
-async function getCurrentTab() {
-    let queryOptions = { active: true, currentWindow: true };
-    let [tab] = await chrome.tabs.query(queryOptions);
-    return tab;
-}
+    if (cookies.length === 0) {
+        copyBtn.disabled = downloadBtn.disabled = true;
+        return;
+    }
+    textarea.value = JSON.stringify(cookies, null, 2);
+});
 
-//consigue las cookie si le pasas una url
-async function getcookies(taburl) {
-    let array = [];
+// Copies the cookies to the clipboard
+copyBtn.addEventListener('click', () => copyText(textarea.value));
 
-    // Envuelve la llamada a chrome.cookies.getAll en una Promesa
-    await new Promise((resolve, reject) => {
-        chrome.cookies.getAll({ url: taburl }, function (cookies) {
-            for (let cookie of cookies) {
-                array.push(cookie);
-            }
-            resolve();
-        });
-    });
-
-    return array;
-}
-
-//convierte a json
-function tojson(object){
-
-    return (JSON.stringify(object))
-}
-
+// Downloads the cookies as a .json file
+downloadBtn.addEventListener('click', () => {
+    const blob = new Blob([textarea.value], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `cookies-${host}-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});

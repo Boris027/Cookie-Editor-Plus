@@ -1,59 +1,31 @@
+/* Shared by the Export and Import pages */
 
-body{
-    background-color: #302c2c!important;
-    text-align: center;
+body { width: 420px; }
+
+.app-header { grid-template-columns: 36px 1fr 36px; }
+
+main { padding: 14px; }
+
+.intro {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
 }
+.intro h2 { margin: 0; font-size: 15px; font-weight: 600; }
+.intro .muted { font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-#container{
-    min-width: 500px;
-    margin: 10px;
+#text10 { height: 240px; }
+
+#text10.drag { border-color: var(--gold); border-style: dashed; }
+
+.hint { margin: 6px 0 12px; color: var(--faint); font-size: 12px; }
+.hint.error { color: #f2a59a; }
+
+.actions {
+    display: flex;
+    gap: 8px;
 }
-
-
-.visible{
-    display: none!important;
-}
-
-#cookies{
-    max-width: 400px;
-    max-height: 300px;
-    overflow: auto;
-}
-
-.prueba{
-    max-width: 400px;
-    max-height: 300px;
-    overflow: auto;
-}
-
-#buttons{
-    text-align: center;
-}
-
-#arrow{
-    width: 20px!important;
-}
-
-#buttonarrow{
-    padding: 10px;
-    border-radius: 20px;
-    border: 0px;
-    position: absolute;
-    left: 5px;
-}
-
-.letters{
-    color: #D2B48C;
-    text-align: center;
-}
-
-/*
-textarea{
-    background-color: #D2B48C!important;
-    
-}
-*/
-
-#text10{
-    height: 200px;
-}
+.actions .btn { flex: 1; }
+.actions .btn-primary { flex: 1.4; }

@@ -1,149 +1,160 @@
+body { width: 390px; min-height: 320px; }
 
-body{
-    background-color: #302c2c!important;
-    text-align: center;
+/* Search + count */
+.toolbar {
+    position: sticky;
+    top: 59px;
+    z-index: 9;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    background: var(--bg);
 }
+.toolbar[hidden] { display: none; }
 
-#container{
-    width: 350px;
-    min-height: 300px;
-    margin: 10px;
+.search {
+    position: relative;
+    flex: 1;
 }
-
-
-.visible{
-    display: none!important;
-}
-
-#cookies{
-    max-width: 350px;
-    max-height: 300px;
-    overflow: auto;
-}
-
-#plus{
+.search svg {
     position: absolute;
-    top: 15px;
-    right: 20px;
-    width: 40px;
-    padding: 10px;
-    border-radius: 20px;
+    top: 50%;
+    left: 10px;
+    width: 15px;
+    height: 15px;
+    color: var(--faint);
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+.search input { padding-left: 32px; height: 34px; }
+
+#count { height: 26px; padding: 0 10px; font-size: 12px; }
+
+#container {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 0 12px 16px;
 }
 
-#plus:hover{
-    transition: 0.25s;
+/* Cookie accordion */
+.cookie {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-raised);
+    overflow: hidden;
+    transition: border-color .15s;
+}
+.cookie[open] { border-color: var(--border-strong); background: var(--surface); }
+.cookie.is-new { border-color: var(--gold); border-style: dashed; }
+.cookie.removing { opacity: 0; transform: scale(.98); transition: .18s; }
+
+.cookie summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    list-style: none;
     cursor: pointer;
-    background-color: rgb(155, 154, 154);
+    user-select: none;
+}
+.cookie summary::-webkit-details-marker { display: none; }
+.cookie summary:hover { background: var(--surface-hover); }
+.cookie summary:focus-visible { outline: 2px solid var(--tan); outline-offset: -2px; }
+
+.chev { display: grid; color: var(--muted); transition: transform .15s; }
+.chev svg { width: 16px; height: 16px; transform: rotate(-90deg); }
+.cookie[open] .chev { transform: rotate(90deg); color: var(--tan); }
+
+.cookie-head {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
 }
 
-.prueba{
-    max-width: 350px;
-    max-height: 300px;
-    overflow: auto;
+.cookie-name,
+.cookie-preview {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.cookie-name { font-weight: 600; }
+.cookie.is-new .cookie-name:empty::before { content: "New cookie"; color: var(--gold); font-style: italic; }
+.cookie-preview { color: var(--faint); font: 11.5px var(--mono); }
+.cookie-preview:empty { display: none; }
+
+.cookie-flags { display: flex; gap: 4px; color: var(--muted); }
+.cookie-flags svg { width: 13px; height: 13px; }
+
+.cookie-body {
+    padding: 4px 12px 12px;
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
 }
 
-#buttons{
-    text-align: center;
+.advanced[hidden] { display: none; }
+
+.grid-domain {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 8px;
 }
 
-#arrow{
-    width: 20px!important;
+.grid-expiry {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 8px;
 }
 
-#buttonarrow{
-    padding: 10px;
-    border-radius: 20px;
-    border: 0px;
-    position: absolute;
-    top: 10px;
-    left: 5px;
-    fill: white;
+.checks {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 12px;
+    margin: 4px 0 12px;
 }
 
+/* Save / copy / delete */
+.buttons {
+    display: flex;
+    gap: 6px;
+}
+.buttons .save { flex: 1; height: 34px; }
+.buttons .copy,
+.buttons .delete { width: 40px; height: 34px; padding: 0; }
+.buttons .save:hover { background: var(--success); border-color: var(--success); color: #10210f; }
+.buttons .delete:hover { background: var(--danger); border-color: var(--danger); color: #fff; }
 
+.nocookies { padding-top: 60px; }
 
-.letters{
-    color: #D2B48C;
-    text-align: center;
+/* ---------- Add cookie section ---------- */
+
+#add-view {
+    padding: 14px 12px 16px;
+    animation: slide-in .18s ease-out;
 }
 
-.accordion-button{
-    border: 0px!important;
-    background-color: gray!important;
-    color: white!important;
+.add-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
 }
+.add-head h2 { margin: 0; color: var(--gold); font-size: 16px; }
+#add-host { max-width: 60%; overflow: hidden; text-overflow: ellipsis; }
 
-.accordion-item{
-    margin: auto;
-    width: 350px!important;
-    text-align: left!important;
-}
+/* The form is a cookie card without its collapsible header */
+#add-view .cookie { border: 0; background: transparent; }
+#add-view .cookie summary { display: none; }
+#add-view .cookie-body { padding: 0; border: 0; }
+#add-view .buttons .cancel { width: auto; padding: 0 14px; }
 
-.accordion-button:after {
-    background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23ffffff'><path fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/></svg>") !important;
-}
+/* Briefly highlights the cookie that was just added */
+.cookie.just-added { animation: highlight 1.6s ease-out; }
 
-.accordion-body{
-    background-color: rgb(155, 154, 154)!important;
-}
-
-input{
-    width: 300px!important;
-    margin-bottom: 10px!important;
-}
-
-/*Los check buttons*/
-.form-check-input{
-    width: 25px!important;
-}
-
-.checkboxitem{
-    margin-top: 10px!important;
-
-}
-/*termina los check buttons*/
-
-
-textarea{
-    width: 300px!important;
-    height: 150px!important;
-}
-
-img{
-    width: 50px;
-}
-
-
-.save{
-    padding: 5px;
-    /*display: block;*/
-    border-radius: 10px;
-}
-
-.save:hover{
-    background-color: green;
-    cursor: pointer;
-}
-
-.delete{
-    padding: 5px;
-    display: block;
-    border-radius: 10px;
-}
-
-.delete:hover{
-    background-color: red;
-    cursor: pointer;
-}
-
-
-.nocookies{
-    color: white;
-    margin: auto;
-}
-
-/*El div que contiene los botones de guardar y eliminar la cookie*/
-.buttons{
-    display:flex;
-    justify-content: flex-start;
+@keyframes slide-in { from { opacity: 0; transform: translateX(12px); } }
+@keyframes highlight {
+    0%, 30% { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(246, 195, 59, .25); }
 }

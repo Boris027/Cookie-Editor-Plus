@@ -1,0 +1,379 @@
+{
+  "extName": {
+    "message": "Cookie-Editor+"
+  },
+  "extDescription": {
+    "message": "Vous permet de gérer, modifier, supprimer, copier, importer et exporter les cookies de n'importe quel site web."
+  },
+  "loading": {
+    "message": "Chargement…"
+  },
+  "btnGet": {
+    "message": "GET"
+  },
+  "btnExport": {
+    "message": "Exporter"
+  },
+  "btnImport": {
+    "message": "Importer"
+  },
+  "btnClear": {
+    "message": "Effacer les cookies"
+  },
+  "tipGet": {
+    "message": "Afficher tous les cookies de cette page"
+  },
+  "tipExport": {
+    "message": "Exporter tous les cookies de cette page"
+  },
+  "tipImport": {
+    "message": "Importer des cookies dans cette page"
+  },
+  "tipClear": {
+    "message": "Effacer tous les cookies de cette page"
+  },
+  "advancedSettings": {
+    "message": "Paramètres avancés"
+  },
+  "advancedHint": {
+    "message": "Modifier domaine, chemin, expiration et options"
+  },
+  "confirmTitle": {
+    "message": "Supprimer tous les cookies ?"
+  },
+  "cancel": {
+    "message": "Annuler"
+  },
+  "confirmOk": {
+    "message": "Tout supprimer"
+  },
+  "confirmTextOne": {
+    "message": "Cela supprimera l'unique cookie de $ARG1$. Vous pourriez être déconnecté du site. Cette action est irréversible.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "confirmTextMany": {
+    "message": "Cela supprimera les $ARG2$ cookies de $ARG1$. Vous pourriez être déconnecté du site. Cette action est irréversible.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "unsupportedPage": {
+    "message": "Page non prise en charge"
+  },
+  "unavailableHere": {
+    "message": "Les cookies ne sont pas disponibles ici"
+  },
+  "cookieCountOne": {
+    "message": "1 cookie"
+  },
+  "cookieCountMany": {
+    "message": "$ARG1$ cookies",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "noCookiesToDelete": {
+    "message": "Il n'y a aucun cookie à supprimer"
+  },
+  "removedOf": {
+    "message": "$ARG1$ cookies supprimés sur $ARG2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "goBack": {
+    "message": "Retour"
+  },
+  "backToList": {
+    "message": "Retour aux cookies"
+  },
+  "addCookie": {
+    "message": "Ajouter un cookie"
+  },
+  "cookiesOnPage": {
+    "message": "Cookies de cette page"
+  },
+  "searchPlaceholder": {
+    "message": "Rechercher un nom ou une valeur"
+  },
+  "newCookie": {
+    "message": "Nouveau cookie"
+  },
+  "fieldName": {
+    "message": "Nom"
+  },
+  "fieldValue": {
+    "message": "Valeur"
+  },
+  "fieldDomain": {
+    "message": "Domaine"
+  },
+  "fieldPath": {
+    "message": "Chemin"
+  },
+  "fieldExpiration": {
+    "message": "Date d'expiration"
+  },
+  "fieldSameSite": {
+    "message": "Same Site"
+  },
+  "sameUnspecified": {
+    "message": "Non spécifié"
+  },
+  "sameNone": {
+    "message": "Aucun"
+  },
+  "sameLax": {
+    "message": "Lax"
+  },
+  "sameStrict": {
+    "message": "Strict"
+  },
+  "flagHostOnly": {
+    "message": "Hôte uniquement"
+  },
+  "flagSession": {
+    "message": "Session"
+  },
+  "flagSecure": {
+    "message": "Sécurisé"
+  },
+  "flagHttpOnly": {
+    "message": "HTTP uniquement"
+  },
+  "btnSave": {
+    "message": "Enregistrer"
+  },
+  "tipSave": {
+    "message": "Enregistrer (Ctrl+Entrée)"
+  },
+  "tipCopyValue": {
+    "message": "Copier la valeur"
+  },
+  "tipDelete": {
+    "message": "Supprimer"
+  },
+  "tipCancel": {
+    "message": "Annuler (Échap)"
+  },
+  "noExpirationTip": {
+    "message": "Sans expiration (cookie de session)"
+  },
+  "cantDisplay": {
+    "message": "Cookie-Editor+ ne peut pas afficher les cookies de cette page."
+  },
+  "cantDisplayHint": {
+    "message": "Ouvrez un site web http(s) classique et réessayez."
+  },
+  "noCookies": {
+    "message": "Il n'y a aucun cookie"
+  },
+  "noCookiesHint": {
+    "message": "Utilisez le bouton + pour en ajouter un."
+  },
+  "noMatches": {
+    "message": "Aucun cookie correspondant"
+  },
+  "noMatchesHint": {
+    "message": "Rien ne correspond à « $ARG1$ ».",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errExpiration": {
+    "message": "Veuillez saisir une date d'expiration valide"
+  },
+  "errDomainRequired": {
+    "message": "Le domaine est obligatoire"
+  },
+  "errDomainFormat": {
+    "message": "Le domaine doit être un nom d'hôte comme example.com (sans http:// ni /)"
+  },
+  "errNameRequired": {
+    "message": "Le nom est obligatoire"
+  },
+  "errSaving": {
+    "message": "Erreur lors de l'enregistrement du cookie"
+  },
+  "errDeleting": {
+    "message": "Erreur lors de la suppression du cookie"
+  },
+  "expiredRemoved": {
+    "message": "La date d'expiration est dépassée : le cookie a donc été supprimé"
+  },
+  "savedNotVisible": {
+    "message": "Enregistré, mais invisible depuis cette page"
+  },
+  "cookieSaved": {
+    "message": "Cookie enregistré"
+  },
+  "cookieAdded": {
+    "message": "Cookie « $ARG1$ » ajouté",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "cookieReplaced": {
+    "message": "Le cookie existant « $ARG1$ » a été remplacé",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "cookieDeleted": {
+    "message": "« $ARG1$ » supprimé",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "valueCopied": {
+    "message": "Valeur copiée dans le presse-papiers"
+  },
+  "copied": {
+    "message": "Copié dans le presse-papiers"
+  },
+  "clipboardError": {
+    "message": "Impossible d'accéder au presse-papiers"
+  },
+  "errBrowserRejected": {
+    "message": "Le navigateur a refusé ce cookie"
+  },
+  "errRemoveFailed": {
+    "message": "Impossible de supprimer « $ARG1$ »",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "exportPlaceholder": {
+    "message": "Il n'y a aucun cookie ici"
+  },
+  "exportCantRead": {
+    "message": "Cookie-Editor+ ne peut pas lire les cookies de cette page."
+  },
+  "exportHint": {
+    "message": "Tableau JSON : collez-le dans la page Importer de Cookie-Editor+ pour restaurer ces cookies."
+  },
+  "btnCopy": {
+    "message": "Copier"
+  },
+  "tipCopyAll": {
+    "message": "Copier dans le presse-papiers"
+  },
+  "btnDownload": {
+    "message": "Télécharger"
+  },
+  "tipDownload": {
+    "message": "Enregistrer en fichier .json"
+  },
+  "importTo": {
+    "message": "vers $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "importPlaceholder": {
+    "message": "Collez les cookies au format JSON ou déposez un fichier .json ici\n\n[{ \"name\": \"...\", \"value\": \"...\", \"domain\": \"...\", \"path\": \"/\" }]"
+  },
+  "importHint": {
+    "message": "Accepte un tableau de cookies (comme exporté par Cookie-Editor+) ou un seul objet cookie."
+  },
+  "importCantWrite": {
+    "message": "Cookie-Editor+ ne peut pas écrire de cookies sur cette page."
+  },
+  "tipImportBtn": {
+    "message": "Importer vos cookies"
+  },
+  "importReadyOne": {
+    "message": "1 cookie prêt à être importé."
+  },
+  "importReadyMany": {
+    "message": "$ARG1$ cookies prêts à être importés.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errInvalidJson": {
+    "message": "Ce n'est pas du JSON valide."
+  },
+  "errEmptyJson": {
+    "message": "Ce JSON ne contient aucun cookie."
+  },
+  "errNotCookie": {
+    "message": "L'élément $ARG1$ n'est pas un cookie (il faut au moins un « name »).",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "importedOne": {
+    "message": "1 cookie importé"
+  },
+  "importedMany": {
+    "message": "$ARG1$ cookies importés",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "importPartial": {
+    "message": "$ARG1$ importés, $ARG2$ en échec",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "importFailedOne": {
+    "message": "1 cookie n'a pas pu être importé. $ARG2$",
+    "placeholders": {
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "importFailedMany": {
+    "message": "$ARG1$ cookies n'ont pas pu être importés. $ARG2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  }
+}

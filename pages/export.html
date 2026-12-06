@@ -2,22 +2,36 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Cookie-Editor+ · Export</title>
+    <link rel="stylesheet" href="../css/theme.css">
     <link rel="stylesheet" href="../css/import.css">
 </head>
 <body>
-    <div id="container">
-        
-        <a type="button" href="../popup.html" class="btn btn-outline-secondary" id="buttonarrow" title="Go back"><img src="../img/gobackarrowhite2.png" alt="" id="arrow"></a><br>
-            
-        <h1 class="letters">Cookie Editor+</h1><br>
-        
-        <textarea class="form-control" id="text10" rows="3"></textarea><br>
-        <button id="export" class="btn btn-secondary" title="Copy to your clipboard">Copy</button><br><br>
-    </div>
+    <header class="app-header">
+        <a href="../popup.html" class="icon-btn" id="buttonarrow" data-i18n-title="goBack" title="Go back"><i data-icon="back"></i></a>
+        <div class="brand">
+            <img src="../logo.png" alt="">
+            <h1 class="letters">Cookie-Editor<span class="plus">+</span></h1>
+        </div>
+        <span></span>
+    </header>
+
+    <main id="container">
+        <div class="intro">
+            <h2 data-i18n="btnExport">Export</h2>
+            <span class="muted" id="summary"></span>
+        </div>
+
+        <textarea id="text10" readonly spellcheck="false" data-i18n-placeholder="exportPlaceholder" placeholder="There are no cookies here"></textarea>
+        <p class="hint" data-i18n="exportHint">JSON array — paste it into the Import page of Cookie-Editor+ to restore these cookies.</p>
+
+        <div class="actions">
+            <button id="export" class="btn btn-primary" data-i18n-title="tipCopyAll" title="Copy to your clipboard"><i data-icon="copy"></i> <span data-i18n="btnCopy">Copy</span></button>
+            <button id="download" class="btn" data-i18n-title="tipDownload" title="Save as a .json file"><i data-icon="download"></i> <span data-i18n="btnDownload">Download</span></button>
+        </div>
+    </main>
+
+    <script src="../js/common.js"></script>
+    <script src="../js/export.js"></script>
 </body>
-<link rel="stylesheet" href="../css/Bootstrap/bootstrap.min.css">
-<script src="../js/Bootstrap/bootstrap.min.js"></script>
-<script src="../js/export.js"></script>
 </html>

@@ -1,0 +1,379 @@
+{
+  "extName": {
+    "message": "Cookie-Editor+"
+  },
+  "extDescription": {
+    "message": "Allows you to manage, edit, delete, copy, import and export the cookies of any website."
+  },
+  "loading": {
+    "message": "Loading…"
+  },
+  "btnGet": {
+    "message": "GET"
+  },
+  "btnExport": {
+    "message": "Export"
+  },
+  "btnImport": {
+    "message": "Import"
+  },
+  "btnClear": {
+    "message": "Clear cookies"
+  },
+  "tipGet": {
+    "message": "Get all the cookies from this page"
+  },
+  "tipExport": {
+    "message": "Export all the cookies from this page"
+  },
+  "tipImport": {
+    "message": "Import cookies to this page"
+  },
+  "tipClear": {
+    "message": "Clear all the cookies from this page"
+  },
+  "advancedSettings": {
+    "message": "Advanced settings"
+  },
+  "advancedHint": {
+    "message": "Edit domain, path, expiration & flags"
+  },
+  "confirmTitle": {
+    "message": "Delete all cookies?"
+  },
+  "cancel": {
+    "message": "Cancel"
+  },
+  "confirmOk": {
+    "message": "Delete all"
+  },
+  "confirmTextOne": {
+    "message": "This will delete the only cookie from $ARG1$. You may be logged out of the site. This can't be undone.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "confirmTextMany": {
+    "message": "This will delete all $ARG2$ cookies from $ARG1$. You may be logged out of the site. This can't be undone.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "unsupportedPage": {
+    "message": "Unsupported page"
+  },
+  "unavailableHere": {
+    "message": "Cookies aren't available here"
+  },
+  "cookieCountOne": {
+    "message": "1 cookie"
+  },
+  "cookieCountMany": {
+    "message": "$ARG1$ cookies",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "noCookiesToDelete": {
+    "message": "There are no cookies to delete"
+  },
+  "removedOf": {
+    "message": "Removed $ARG1$ of $ARG2$ cookies",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "goBack": {
+    "message": "Go back"
+  },
+  "backToList": {
+    "message": "Back to the cookies"
+  },
+  "addCookie": {
+    "message": "Add cookie"
+  },
+  "cookiesOnPage": {
+    "message": "Cookies on this page"
+  },
+  "searchPlaceholder": {
+    "message": "Search name or value"
+  },
+  "newCookie": {
+    "message": "New cookie"
+  },
+  "fieldName": {
+    "message": "Name"
+  },
+  "fieldValue": {
+    "message": "Value"
+  },
+  "fieldDomain": {
+    "message": "Domain"
+  },
+  "fieldPath": {
+    "message": "Path"
+  },
+  "fieldExpiration": {
+    "message": "Expiration date"
+  },
+  "fieldSameSite": {
+    "message": "Same Site"
+  },
+  "sameUnspecified": {
+    "message": "Unspecified"
+  },
+  "sameNone": {
+    "message": "None"
+  },
+  "sameLax": {
+    "message": "Lax"
+  },
+  "sameStrict": {
+    "message": "Strict"
+  },
+  "flagHostOnly": {
+    "message": "Host Only"
+  },
+  "flagSession": {
+    "message": "Session"
+  },
+  "flagSecure": {
+    "message": "Secure"
+  },
+  "flagHttpOnly": {
+    "message": "Http Only"
+  },
+  "btnSave": {
+    "message": "Save"
+  },
+  "tipSave": {
+    "message": "Save (Ctrl+Enter)"
+  },
+  "tipCopyValue": {
+    "message": "Copy value"
+  },
+  "tipDelete": {
+    "message": "Delete"
+  },
+  "tipCancel": {
+    "message": "Cancel (Esc)"
+  },
+  "noExpirationTip": {
+    "message": "No expiration (session cookie)"
+  },
+  "cantDisplay": {
+    "message": "Cookie-Editor+ can't display cookies for this page."
+  },
+  "cantDisplayHint": {
+    "message": "Open a regular http(s) website and try again."
+  },
+  "noCookies": {
+    "message": "There aren't any cookies"
+  },
+  "noCookiesHint": {
+    "message": "Use the + button to add one."
+  },
+  "noMatches": {
+    "message": "No matching cookies"
+  },
+  "noMatchesHint": {
+    "message": "Nothing matches “$ARG1$”.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errExpiration": {
+    "message": "Please enter a valid expiration date"
+  },
+  "errDomainRequired": {
+    "message": "Domain is required"
+  },
+  "errDomainFormat": {
+    "message": "Domain must be a host name like example.com (no http:// or /)"
+  },
+  "errNameRequired": {
+    "message": "Name is required"
+  },
+  "errSaving": {
+    "message": "Error saving the cookie"
+  },
+  "errDeleting": {
+    "message": "Error deleting the cookie"
+  },
+  "expiredRemoved": {
+    "message": "The expiration date is in the past, so the cookie was removed"
+  },
+  "savedNotVisible": {
+    "message": "Saved, but it isn't visible from this page"
+  },
+  "cookieSaved": {
+    "message": "Cookie saved"
+  },
+  "cookieAdded": {
+    "message": "Cookie “$ARG1$” added",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "cookieReplaced": {
+    "message": "Replaced the existing cookie “$ARG1$”",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "cookieDeleted": {
+    "message": "Deleted “$ARG1$”",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "valueCopied": {
+    "message": "Value copied to clipboard"
+  },
+  "copied": {
+    "message": "Copied to clipboard"
+  },
+  "clipboardError": {
+    "message": "Couldn't access the clipboard"
+  },
+  "errBrowserRejected": {
+    "message": "The browser rejected this cookie"
+  },
+  "errRemoveFailed": {
+    "message": "Could not remove “$ARG1$”",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "exportPlaceholder": {
+    "message": "There are no cookies here"
+  },
+  "exportCantRead": {
+    "message": "Cookie-Editor+ can't read cookies on this page."
+  },
+  "exportHint": {
+    "message": "JSON array — paste it into the Import page of Cookie-Editor+ to restore these cookies."
+  },
+  "btnCopy": {
+    "message": "Copy"
+  },
+  "tipCopyAll": {
+    "message": "Copy to your clipboard"
+  },
+  "btnDownload": {
+    "message": "Download"
+  },
+  "tipDownload": {
+    "message": "Save as a .json file"
+  },
+  "importTo": {
+    "message": "to $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "importPlaceholder": {
+    "message": "Paste cookies as JSON, or drop a .json file here\n\n[{ \"name\": \"...\", \"value\": \"...\", \"domain\": \"...\", \"path\": \"/\" }]"
+  },
+  "importHint": {
+    "message": "Accepts an array of cookies (as exported by Cookie-Editor+) or a single cookie object."
+  },
+  "importCantWrite": {
+    "message": "Cookie-Editor+ can't write cookies on this page."
+  },
+  "tipImportBtn": {
+    "message": "Import your cookies"
+  },
+  "importReadyOne": {
+    "message": "1 cookie ready to import."
+  },
+  "importReadyMany": {
+    "message": "$ARG1$ cookies ready to import.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errInvalidJson": {
+    "message": "This is not valid JSON."
+  },
+  "errEmptyJson": {
+    "message": "There are no cookies in this JSON."
+  },
+  "errNotCookie": {
+    "message": "Item $ARG1$ is not a cookie (it needs at least a \"name\").",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "importedOne": {
+    "message": "Imported 1 cookie"
+  },
+  "importedMany": {
+    "message": "Imported $ARG1$ cookies",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "importPartial": {
+    "message": "Imported $ARG1$, $ARG2$ failed",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "importFailedOne": {
+    "message": "1 cookie could not be imported. $ARG2$",
+    "placeholders": {
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "importFailedMany": {
+    "message": "$ARG1$ cookies could not be imported. $ARG2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  }
+}

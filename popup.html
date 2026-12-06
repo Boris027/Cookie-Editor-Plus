@@ -2,49 +2,72 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Cookie-Editor+</title>
+    <link rel="stylesheet" href="./css/theme.css">
     <link rel="stylesheet" href="./css/popup.css">
 </head>
 <body>
     <div id="container">
-        <h1 class="letters">Cookie Editor+</h1>
+        <header class="app-header no-actions">
+            <div class="brand">
+                <img src="./logo.png" alt="">
+                <h1 class="letters">Cookie-Editor<span class="plus">+</span></h1>
+            </div>
+        </header>
 
+        <main>
+            <section class="site-card" id="site-card">
+                <img id="site-icon" alt="" hidden>
+                <span id="site-icon-fallback" class="site-icon-fallback"><i data-icon="cookie"></i></span>
+                <div class="site-info">
+                    <div id="site-host" class="site-host" data-i18n="loading">Loading…</div>
+                    <div id="site-count" class="muted site-count">&nbsp;</div>
+                </div>
+            </section>
 
-        <!--<input type="text" id="text10"><br><br>-->
-        <!--<textarea class="form-control" id="text10" rows="3"></textarea>
+            <div id="buttons">
+                <a href="./pages/get.html" id="get" class="btn btn-primary btn-block" data-i18n-title="tipGet" title="Get all the cookies from this page">
+                    <i data-icon="list"></i> <span data-i18n="btnGet">GET</span>
+                </a>
 
-        <button id="import" class="btn btn-primary">Import</button><br><br>-->
-        <!--
-        <button id="get" class="btn btn-primary">GET</button><br>
-        <div id="container"></div>
-        <p id="cookies" class="visible"></p><br>
-        <button id="copy" class="visible btn btn-primary">Copy</button><br>
-        <button id="clear" class="btn btn-primary">Clear cookies</button>
-        -->
+                <div class="row">
+                    <a href="./pages/export.html" class="btn" data-i18n-title="tipExport" title="Export all the cookies from this page">
+                        <i data-icon="upload"></i> <span data-i18n="btnExport">Export</span>
+                    </a>
+                    <a href="./pages/import.html" class="btn" data-i18n-title="tipImport" title="Import cookies to this page">
+                        <i data-icon="download"></i> <span data-i18n="btnImport">Import</span>
+                    </a>
+                </div>
 
-        <div id="buttons">
+                <button id="clear" class="btn btn-danger btn-block" disabled data-i18n-title="tipClear" title="Clear all the cookies from this page">
+                    <i data-icon="eraser"></i> <span data-i18n="btnClear">Clear cookies</span>
+                </button>
+            </div>
 
-        
-            <button id="clear" class="btn btn-secondary" title="Clear all the Cookies from this page">Clear cookies</button><br><br>
-
-            <a href="./pages/get.html" title="Get all the cookies from this page"><button id="get" class="btn btn-secondary">GET</button></a><br><br>
-
-            <a href="./pages/export.html" title="Export all the cookies from this page"><button class="btn btn-secondary">Export</button></a>
-            <a href="./pages/import.html" title="Import cookies to this page"><button class="btn btn-secondary">Import</button></a>
-            
-        </div>
-
-        
-        <br>
-        <div class="form-check form-switch">
-            <label class="form-check-label white" for="flexSwitchCheckDefault">Advanced settings</label>
-            <input class="form-check-input" type="checkbox" role="switch" id="switchbutton" style="height: 30px; width: 80px;"/>
-        </div>
-
+            <label class="switch settings" for="switchbutton">
+                <span>
+                    <span class="white" data-i18n="advancedSettings">Advanced settings</span>
+                    <small class="muted" data-i18n="advancedHint">Edit domain, path, expiration &amp; flags</small>
+                </span>
+                <input type="checkbox" role="switch" id="switchbutton">
+            </label>
+        </main>
     </div>
+
+    <!-- Asks before deleting every cookie of the page -->
+    <div class="modal-backdrop" id="confirm-modal" hidden>
+        <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-text">
+            <div class="modal-icon"><i data-icon="trash"></i></div>
+            <h2 id="confirm-title" data-i18n="confirmTitle">Delete all cookies?</h2>
+            <p id="confirm-text"></p>
+            <div class="modal-actions">
+                <button type="button" class="btn" id="confirm-cancel" data-i18n="cancel">Cancel</button>
+                <button type="button" class="btn btn-danger confirm" id="confirm-ok" data-i18n="confirmOk">Delete all</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="./js/common.js"></script>
+    <script src="./popup.js"></script>
 </body>
-<link rel="stylesheet" href="./css/Bootstrap/bootstrap.min.css">
-<script src="./js/Bootstrap/bootstrap.min.js"></script>
-<script src="./popup.js"></script>
 </html>

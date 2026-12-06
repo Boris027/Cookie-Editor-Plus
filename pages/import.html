@@ -2,22 +2,35 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Cookie-Editor+ · Import</title>
+    <link rel="stylesheet" href="../css/theme.css">
     <link rel="stylesheet" href="../css/import.css">
 </head>
 <body>
-    <div id="container">
-        
-        <a type="button" href="../popup.html" class="btn btn-outline-secondary" id="buttonarrow" title="Go back"><img src="../img/gobackarrowhite2.png" alt="" id="arrow"></a><br>
-            
-        <h1 class="letters">Cookie Editor+</h1><br>
-        
-        <textarea class="form-control" id="text10" rows="3"></textarea><br>
-        <button id="import" class="btn btn-secondary" title="Import your cookies">Import</button><br><br>
-    </div>
+    <header class="app-header">
+        <a href="../popup.html" class="icon-btn" id="buttonarrow" data-i18n-title="goBack" title="Go back"><i data-icon="back"></i></a>
+        <div class="brand">
+            <img src="../logo.png" alt="">
+            <h1 class="letters">Cookie-Editor<span class="plus">+</span></h1>
+        </div>
+        <span></span>
+    </header>
+
+    <main id="container">
+        <div class="intro">
+            <h2 data-i18n="btnImport">Import</h2>
+            <span class="muted" id="summary"></span>
+        </div>
+
+        <textarea id="text10" spellcheck="false" data-i18n-placeholder="importPlaceholder"></textarea>
+        <p class="hint" id="hint" data-i18n="importHint">Accepts an array of cookies (as exported by Cookie-Editor+) or a single cookie object.</p>
+
+        <div class="actions">
+            <button id="import" class="btn btn-primary" disabled data-i18n-title="tipImportBtn" title="Import your cookies"><i data-icon="download"></i> <span data-i18n="btnImport">Import</span></button>
+        </div>
+    </main>
+
+    <script src="../js/common.js"></script>
+    <script src="../js/import.js"></script>
 </body>
-<link rel="stylesheet" href="../css/Bootstrap/bootstrap.min.css">
-<script src="../js/Bootstrap/bootstrap.min.js"></script>
-<script src="../js/import.js"></script>
 </html>

@@ -2,27 +2,98 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Cookie-Editor+ · Cookies</title>
+    <link rel="stylesheet" href="../css/theme.css">
     <link rel="stylesheet" href="../css/get.css">
 </head>
 <body>
+    <header class="app-header">
+        <a href="../popup.html" class="icon-btn" id="buttonarrow" data-i18n-title="goBack" title="Go back"><i data-icon="back"></i></a>
+        <div class="brand">
+            <img src="../logo.png" alt="">
+            <h1 class="letters">Cookie-Editor<span class="plus">+</span></h1>
+        </div>
+        <button type="button" class="icon-btn gold" id="plus" data-i18n-title="addCookie" title="Add cookie"><i data-icon="plus"></i></button>
+    </header>
 
-    <a type="button" href="../popup.html" class="btn btn-outline-secondary" id="buttonarrow" title="Go back"><img src="../img/gobackarrowhite2.png" alt="" id="arrow" ></a><br>
-    <img src="../img/plus.png" alt="" id="plus" title="Add cookie" class="plus">
-            
-    <h1 class="letters">Cookie Editor+</h1>
-
-    <div id="container" >
-
+    <div class="toolbar" id="toolbar" hidden>
+        <label class="search">
+            <i data-icon="search"></i>
+            <input type="search" id="search" data-i18n-placeholder="searchPlaceholder" placeholder="Search name or value" spellcheck="false" autocomplete="off">
+        </label>
+        <span class="pill tan" id="count" data-i18n-title="cookiesOnPage" title="Cookies on this page">0</span>
     </div>
 
-    
-    
-      
-    
+    <main id="container"></main>
+
+    <!-- Separate section shown instead of the list when adding a cookie -->
+    <section id="add-view" hidden>
+        <div class="add-head">
+            <h2 data-i18n="newCookie">New cookie</h2>
+            <span class="pill tan" id="add-host"></span>
+        </div>
+        <div id="add-form"></div>
+    </section>
+
+    <template id="cookie-template">
+        <details class="cookie">
+            <summary>
+                <span class="chev"><i data-icon="chevron"></i></span>
+                <span class="cookie-head">
+                    <span class="cookie-name"></span>
+                    <span class="cookie-preview"></span>
+                </span>
+                <span class="cookie-flags"></span>
+            </summary>
+
+            <div class="cookie-body">
+                <label class="field"><span data-i18n="fieldName">Name</span>
+                    <input type="text" name="name" spellcheck="false" autocomplete="off">
+                </label>
+                <label class="field"><span data-i18n="fieldValue">Value</span>
+                    <textarea name="value" rows="4" spellcheck="false"></textarea>
+                </label>
+
+                <div class="advanced">
+                    <div class="grid-domain">
+                        <label class="field"><span data-i18n="fieldDomain">Domain</span>
+                            <input type="text" name="domain" spellcheck="false" autocomplete="off">
+                        </label>
+                        <label class="field"><span data-i18n="fieldPath">Path</span>
+                            <input type="text" name="path" spellcheck="false" autocomplete="off">
+                        </label>
+                    </div>
+                    <div class="grid-expiry">
+                        <label class="field"><span data-i18n="fieldExpiration">Expiration date</span>
+                            <input type="datetime-local" name="expires" step="1">
+                        </label>
+                        <label class="field"><span data-i18n="fieldSameSite">Same Site</span>
+                            <select name="sameSite">
+                                <option value="unspecified" data-i18n="sameUnspecified">Unspecified</option>
+                                <option value="no_restriction" data-i18n="sameNone">None</option>
+                                <option value="lax" data-i18n="sameLax">Lax</option>
+                                <option value="strict" data-i18n="sameStrict">Strict</option>
+                            </select>
+                        </label>
+                    </div>
+                    <div class="checks">
+                        <label class="check"><input type="checkbox" name="hostOnly"> <span data-i18n="flagHostOnly">Host Only</span></label>
+                        <label class="check"><input type="checkbox" name="session"> <span data-i18n="flagSession">Session</span></label>
+                        <label class="check"><input type="checkbox" name="secure"> <span data-i18n="flagSecure">Secure</span></label>
+                        <label class="check"><input type="checkbox" name="httpOnly"> <span data-i18n="flagHttpOnly">Http Only</span></label>
+                    </div>
+                </div>
+
+                <div class="buttons">
+                    <button type="button" class="btn btn-primary save" data-i18n-title="tipSave" title="Save (Ctrl+Enter)"><i data-icon="save"></i> <span data-i18n="btnSave">Save</span></button>
+                    <button type="button" class="btn copy" data-i18n-title="tipCopyValue" title="Copy value"><i data-icon="copy"></i></button>
+                    <button type="button" class="btn btn-danger delete" data-i18n-title="tipDelete" title="Delete"><i data-icon="trash"></i></button>
+                </div>
+            </div>
+        </details>
+    </template>
+
+    <script src="../js/common.js"></script>
+    <script src="../js/get.js"></script>
 </body>
-<link rel="stylesheet" href="../css/Bootstrap/bootstrap.min.css">
-<script src="../js/Bootstrap/bootstrap.min.js"></script>
-<script src="../js/get.js"></script>
 </html>
